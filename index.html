@@ -26,11 +26,10 @@
   }
   main { width: 100%; max-width: 420px; display: flex; flex-direction: column; min-height: 100%; }
   header { text-align: center; margin-bottom: 36px; }
-  .mark {
-    width: 76px; height: 76px; border-radius: 22px; background: var(--brand); color: var(--brand-ink);
-    display: grid; place-items: center; font-family: Georgia, "Times New Roman", serif; font-size: 38px;
-    margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(47, 74, 58, .18);
-  }
+  .logo { position: relative; width: 120px; height: 120px; margin: 26px auto 18px; }
+  .logo .tile { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #F8F6EF; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(47, 74, 58, .10); }
+  .logo .tile img { display: block; width: 111.2%; height: 111.2%; margin: -5.6%; }
+  .logo .hat { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 30px; letter-spacing: -.01em; }
   .tagline { color: var(--muted); font-size: 16px; line-height: 1.45; margin-top: 8px; }
   nav { display: flex; flex-direction: column; gap: 14px; }
@@ -45,6 +44,8 @@
   .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); }
   .primary .icon { background: rgba(255,255,255,.18); }
   .icon svg { width: 24px; height: 24px; }
+  .icon.brand { overflow: hidden; background: #F8F6EF; }
+  .icon img { display: block; width: 111.2%; height: 111.2%; margin: -5.6%; }
   .text { flex: 1; min-width: 0; }
   .title, .sub { display: block; }
   .title { font-size: 17px; font-weight: 600; line-height: 1.25; }
@@ -58,7 +59,17 @@
 <body>
 <main>
   <header>
-    <div class="mark" aria-hidden="true">C</div>
+    <div class="logo" aria-hidden="true">
+      <div class="tile"><img src="logo.png" alt="" width="200" height="200"></div>
+      <svg class="hat" viewBox="10 10 180 180">
+        <g transform="translate(30 40) scale(1.32) translate(-10 -12) rotate(-10 63 20)">
+          <path d="M34 20 C38 -8 58 -30 84 -32 C102 -33 114 -22 116 -6 L108 -2 C106 -12 100 -16 94 -14 C96 -2 94 10 92 20 Z" fill="#C8312F"/>
+          <path d="M48 0 C56 -18 70 -27 84 -28" fill="none" stroke="#E04A45" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+          <rect x="27" y="13" width="72" height="17" rx="8.5" fill="#FFFFFF" stroke="#E6DED3" stroke-width="2"/>
+          <circle cx="113" cy="0" r="9" fill="#FFFFFF" stroke="#E6DED3" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
     <h1>Cita pa' mi</h1>
     <p class="tagline">El sistema de reservas para estudios de yoga, pilates y masaje.</p>
   </header>
@@ -73,9 +84,9 @@
       </span>
       <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </a>
-    <a class="link" href="https://citapami.com" target="_blank" rel="noopener">
-      <span class="icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#2F4A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+    <a class="link" href="https://citapami.com/es" target="_blank" rel="noopener">
+      <span class="icon brand" aria-hidden="true">
+        <img src="logo.png" alt="" width="44" height="44">
       </span>
       <span class="text">
         <span class="title">Visita nuestra web</span>
